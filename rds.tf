@@ -105,9 +105,13 @@ resource "aws_db_parameter_group" "truefoundry_db_parameter_group" {
   family = local.postgres_parameter_group_family
   tags   = local.tags
 
-  parameter {
-    name  = "rds.force_ssl"
-    value = "0"
+  dynamic "parameter" {
+    for_each = var.truefoundry_db_postgres_parameter_group_parameters
+    content {
+      name         = parameter.value.name
+      value        = parameter.value.value
+      apply_method = parameter.value.apply_method
+    }
   }
 }
 

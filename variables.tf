@@ -277,6 +277,19 @@ variable "truefoundry_db_postgres_parameter_group_override_name" {
   default     = ""
 }
 
+variable "truefoundry_db_postgres_parameter_group_parameters" {
+  description = "Parameters for the postgres parameter group"
+  type = list(object({
+    name         = string
+    value        = string
+    apply_method = optional(string)
+  }))
+  default = [{
+    name  = "rds.force_ssl"
+    value = "0"
+  }]
+}
+
 variable "iam_database_authentication_enabled" {
   description = "Enable IAM database authentication"
   type        = bool
