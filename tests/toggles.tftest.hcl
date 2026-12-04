@@ -161,6 +161,33 @@ run "manage_master_user_password_enables_kms_and_disables_random_password" {
   }
 }
 
+run "write_only_master_password_disables_random_password" {
+  command = plan
+  plan_options {
+    refresh = false
+  }
+
+  variables {
+    truefoundry_db_master_password_wo         = "caller-supplied-password"
+    truefoundry_db_master_password_wo_version = 1
+  }
+
+  assert {
+    condition     = length(random_password.truefoundry_db_password) == 0
+    error_message = "Random password should not be created when the caller supplies the master password."
+  }
+
+  assert {
+    condition     = aws_db_instance.truefoundry_db[0].password == null
+    error_message = "DB instance should not set the state-stored password when a write-only password is supplied."
+  }
+
+  assert {
+    condition     = aws_db_instance.truefoundry_db[0].password_wo_version == 1
+    error_message = "DB instance should pass through password_wo_version."
+  }
+}
+
 run "db_monitoring_without_external_role_creates_monitoring_role" {
   command = plan
   plan_options {

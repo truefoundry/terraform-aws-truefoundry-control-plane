@@ -66,7 +66,7 @@ output "truefoundry_db_username" {
 }
 
 output "truefoundry_db_password" {
-  description = "Database master password"
+  description = "Database master password. Null when RDS manages it or when it is supplied through truefoundry_db_master_password_wo"
   value = (
     local.rds_enabled ? aws_db_instance.truefoundry_db[0].password :
     local.aurora_enabled ? aws_rds_cluster.truefoundry_aurora[0].master_password :

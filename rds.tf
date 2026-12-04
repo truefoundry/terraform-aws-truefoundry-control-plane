@@ -1,5 +1,5 @@
 resource "random_password" "truefoundry_db_password" {
-  count            = var.truefoundry_db_enabled ? var.manage_master_user_password ? 0 : 1 : 0
+  count            = var.truefoundry_db_enabled && !var.manage_master_user_password && var.truefoundry_db_master_password_wo_version == null ? 1 : 0
   length           = 24
   special          = true
   override_special = var.truefoundry_db_override_special_characters
@@ -70,7 +70,9 @@ resource "aws_db_instance" "truefoundry_db" {
   identifier_prefix                     = var.truefoundry_db_enable_override ? null : local.truefoundry_db_unique_name
   db_name                               = var.truefoundry_db_database_name
   skip_final_snapshot                   = var.truefoundry_db_skip_final_snapshot
-  password                              = var.manage_master_user_password ? null : random_password.truefoundry_db_password[0].result
+  password                              = var.manage_master_user_password || var.truefoundry_db_master_password_wo_version != null ? null : random_password.truefoundry_db_password[0].result
+  password_wo                           = var.truefoundry_db_master_password_wo
+  password_wo_version                   = var.truefoundry_db_master_password_wo_version
   manage_master_user_password           = var.manage_master_user_password ? true : null
   master_user_secret_kms_key_id         = local.truefoundry_db_master_user_secret_kms_key_arn
   kms_key_id                            = var.truefoundry_db_kms_key_arn

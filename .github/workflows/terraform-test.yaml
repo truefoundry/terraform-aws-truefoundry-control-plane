@@ -6,3 +6,5 @@ jobs:
   test:
     name: OpenTofu Test
     uses: truefoundry/github-workflows-public/.github/workflows/terraform-test.yml@feat/uniform-aws-tagging
+    with:
+      opentofu_version: "1.11.7"

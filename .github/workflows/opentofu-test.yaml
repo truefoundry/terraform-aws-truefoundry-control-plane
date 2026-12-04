@@ -9,5 +9,5 @@ jobs:
     name: Offline plan-based tests
     uses: truefoundry/github-workflows-public/.github/workflows/terraform-test.yml@main
     with:
-      opentofu_version: "1.10.0"
+      opentofu_version: "1.11.7"
       test_directory: "tests"

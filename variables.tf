@@ -400,6 +400,20 @@ variable "manage_master_user_password" {
   default     = false
 }
 
+variable "truefoundry_db_master_password_wo" {
+  description = "Master password supplied by the caller, for example from an ephemeral Secrets Manager read. Sent write-only, so it is never stored in state, and no random password is generated. Requires truefoundry_db_master_password_wo_version. Conflicts with manage_master_user_password"
+  type        = string
+  default     = null
+  sensitive   = true
+  ephemeral   = true
+}
+
+variable "truefoundry_db_master_password_wo_version" {
+  description = "Set together with truefoundry_db_master_password_wo. The password is only sent to RDS when this changes, so increment it after changing the password"
+  type        = number
+  default     = null
+}
+
 variable "manage_master_user_password_rotation" {
   description = "Enable master user password rotation"
   type        = bool

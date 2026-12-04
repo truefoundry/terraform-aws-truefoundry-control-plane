@@ -46,7 +46,7 @@ For full version-to-version upgrade steps, see the [upgrade guide](upgrade-guide
 
 | Name | Version |
 |------|---------|
-| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | ~> 1.9 |
+| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | ~> 1.11 |
 | <a name="requirement_aws"></a> [aws](#requirement\_aws) | ~> 6.33 |
 | <a name="requirement_random"></a> [random](#requirement\_random) | ~> 3.6 |
 
@@ -146,6 +146,8 @@ For full version-to-version upgrade steps, see the [upgrade guide](upgrade-guide
 | <a name="input_truefoundry_db_instance_identifiers_override"></a> [truefoundry\_db\_instance\_identifiers\_override](#input\_truefoundry\_db\_instance\_identifiers\_override) | Ordered list of Aurora instance identifiers. Index 0 maps to first instance, index 1 to second, etc. | `list(string)` | `[]` | no |
 | <a name="input_truefoundry_db_instance_identifiers_override_enabled"></a> [truefoundry\_db\_instance\_identifiers\_override\_enabled](#input\_truefoundry\_db\_instance\_identifiers\_override\_enabled) | Enable explicit Aurora instance identifier overrides via truefoundry\_db\_instance\_identifiers\_override. | `bool` | `false` | no |
 | <a name="input_truefoundry_db_kms_key_arn"></a> [truefoundry\_db\_kms\_key\_arn](#input\_truefoundry\_db\_kms\_key\_arn) | ARN of a user-managed KMS key for RDS storage encryption. If null, the AWS-managed aws/rds key is used. Requires truefoundry\_db\_storage\_encrypted = true. Changing this on an existing instance forces replacement. | `string` | `null` | no |
+| <a name="input_truefoundry_db_master_password_wo"></a> [truefoundry\_db\_master\_password\_wo](#input\_truefoundry\_db\_master\_password\_wo) | Master password supplied by the caller, for example from an ephemeral Secrets Manager read. Sent write-only, so it is never stored in state, and no random password is generated. Requires truefoundry\_db\_master\_password\_wo\_version. Conflicts with manage\_master\_user\_password | `string` | `null` | no |
+| <a name="input_truefoundry_db_master_password_wo_version"></a> [truefoundry\_db\_master\_password\_wo\_version](#input\_truefoundry\_db\_master\_password\_wo\_version) | Set together with truefoundry\_db\_master\_password\_wo. The password is only sent to RDS when this changes, so increment it after changing the password | `number` | `null` | no |
 | <a name="input_truefoundry_db_master_user_secret_kms_key_arn"></a> [truefoundry\_db\_master\_user\_secret\_kms\_key\_arn](#input\_truefoundry\_db\_master\_user\_secret\_kms\_key\_arn) | ARN of a user-managed KMS key to encrypt the RDS master user password secret. If null, the module creates and manages a dedicated KMS key. Only used when manage\_master\_user\_password = true. | `string` | `null` | no |
 | <a name="input_truefoundry_db_max_allocated_storage"></a> [truefoundry\_db\_max\_allocated\_storage](#input\_truefoundry\_db\_max\_allocated\_storage) | Max allowed storage for RDS when autoscaling is enabled | `string` | `"30"` | no |
 | <a name="input_truefoundry_db_monitoring_interval"></a> [truefoundry\_db\_monitoring\_interval](#input\_truefoundry\_db\_monitoring\_interval) | The interval, in seconds, between points when Enhanced Monitoring metrics are collected for the DB instance | `number` | `5` | no |
@@ -212,7 +214,7 @@ For full version-to-version upgrade steps, see the [upgrade guide](upgrade-guide
 | <a name="output_truefoundry_db_engine"></a> [truefoundry\_db\_engine](#output\_truefoundry\_db\_engine) | Database engine type |
 | <a name="output_truefoundry_db_engine_mode"></a> [truefoundry\_db\_engine\_mode](#output\_truefoundry\_db\_engine\_mode) | Active database engine mode |
 | <a name="output_truefoundry_db_id"></a> [truefoundry\_db\_id](#output\_truefoundry\_db\_id) | Database identifier (RDS instance ID or Aurora cluster ID) |
-| <a name="output_truefoundry_db_password"></a> [truefoundry\_db\_password](#output\_truefoundry\_db\_password) | Database master password |
+| <a name="output_truefoundry_db_password"></a> [truefoundry\_db\_password](#output\_truefoundry\_db\_password) | Database master password. Null when RDS manages it or when it is supplied through truefoundry\_db\_master\_password\_wo |
 | <a name="output_truefoundry_db_port"></a> [truefoundry\_db\_port](#output\_truefoundry\_db\_port) | Database port |
 | <a name="output_truefoundry_db_username"></a> [truefoundry\_db\_username](#output\_truefoundry\_db\_username) | Database master username |
 | <a name="output_truefoundry_iam_role_arn"></a> [truefoundry\_iam\_role\_arn](#output\_truefoundry\_iam\_role\_arn) | n/a |

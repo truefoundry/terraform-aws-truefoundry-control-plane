@@ -27,7 +27,9 @@ resource "aws_rds_cluster" "truefoundry_aurora" {
   port                                  = local.truefoundry_db_port
   database_name                         = var.truefoundry_db_database_name
   master_username                       = local.truefoundry_db_master_username
-  master_password                       = var.manage_master_user_password ? null : random_password.truefoundry_db_password[0].result
+  master_password                       = var.manage_master_user_password || var.truefoundry_db_master_password_wo_version != null ? null : random_password.truefoundry_db_password[0].result
+  master_password_wo                    = var.truefoundry_db_master_password_wo
+  master_password_wo_version            = var.truefoundry_db_master_password_wo_version
   manage_master_user_password           = var.manage_master_user_password ? true : null
   master_user_secret_kms_key_id         = local.truefoundry_db_master_user_secret_kms_key_arn
   db_subnet_group_name                  = local.truefoundry_db_subnet_group_name
